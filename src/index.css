@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+/*
+  Design system — "Envoy"
+  Concept: a digital take on formal correspondence. Invitations read like
+  cards with a wax-seal status marker; the calendar reads like a grid of
+  ticket stubs. Cool paper background (never cream) keeps it out of the
+  generic warm-serif/terracotta territory.
+*/
+@theme {
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-ink: #1b2038;
+  --color-ink-soft: #4a5170;
+  --color-ink-faint: #8a90a8;
+
+  --color-paper: #eef0f2;
+  --color-paper-raised: #ffffff;
+  --color-line: #d8dbe1;
+
+  --color-seal: #b33a3a;
+  --color-seal-dark: #8f2d2d;
+  --color-moss: #3f6b52;
+  --color-moss-dark: #2f5240;
+  --color-gold: #b8923f;
+  --color-gold-dark: #916f2c;
+  --color-slate: #3c5a78;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background-color: var(--color-seal);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-slate);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.ticket-edge {
+  position: relative;
+}
+.ticket-edge::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--color-paper);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--color-line);
+}
